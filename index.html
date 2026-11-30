@@ -443,6 +443,32 @@ section.dark summary{font-size:1.02rem}
 @keyframes flota{50%{transform:translateY(-14px)}}
 .contact .wrap{position:relative;z-index:1}
 .contact .links a{background:rgba(255,255,255,.96)}
+
+/* ===== Celular: sin scroll de fondo + ajustes ===== */
+html.lock{overflow:hidden;overscroll-behavior:none}
+html.lock body{position:fixed;left:0;right:0;width:100%;overflow:hidden}
+.drawer{height:100vh;height:100dvh;overscroll-behavior:contain}
+.items,.sum,.modal .box,nav.main{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.modal{overscroll-behavior:contain;touch-action:none}
+.modal .box{touch-action:pan-y}
+.scrim{touch-action:none}
+@media(max-width:640px){
+  .modal .box{max-height:90dvh;position:relative;animation:sheetIn .3s cubic-bezier(.22,.8,.3,1)}
+  .modal .box::before{content:"";position:absolute;left:50%;top:8px;width:44px;height:5px;border-radius:5px;background:rgba(255,255,255,.9);transform:translateX(-50%);z-index:3;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+  .modal .close{position:absolute;top:12px;right:12px;z-index:4;width:40px;height:40px;padding:0;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.95);box-shadow:0 2px 8px rgba(0,0,0,.18);font-size:1.6rem}
+  .modal .txt{padding-top:16px}
+  @keyframes sheetIn{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+}
+
+.hero .wrap{position:relative;z-index:1}
+html.lock .toast{top:calc(16px + env(safe-area-inset-top,0px));bottom:auto;transform:translate(-50%,-30px)}
+html.lock .toast.on{transform:translate(-50%,0)}
+#sendWa{position:sticky;bottom:0;box-shadow:0 -10px 14px -4px var(--bg),0 -2px 0 var(--bg)}
+.sum{align-content:start}
+@media(max-width:640px){
+  .sum{max-height:58dvh}
+  .items{min-height:90px}
+}
 </style>
 </head>
 <body>
@@ -505,7 +531,7 @@ section.dark summary{font-size:1.02rem}
         <li><strong>Hecho a mano</strong><span>Productos artesanales, en lotes pequeños</span></li>
         <li><strong>Cera de soja</strong><span>Velas y wax melts 100 % de cera de soja</span></li>
         <li><strong>Paga con Yape o Plin</strong><span>Envía la foto del abono y programamos tu despacho</span></li>
-        <li><strong>Recojo o envío</strong><span>San Miguel, La Victoria o courier</span></li>
+        <li><strong>Recojo o envío</strong><span>San Miguel o courier</span></li>
       </ul>
     </div>
   </section>
@@ -583,7 +609,7 @@ section.dark summary{font-size:1.02rem}
       <h2>Cómo comprar</h2>
       <div class="guide">
         <details open><summary>¿Cómo hago mi pedido?</summary><p>Escoge tus productos, agrégalos al carrito y envía el pedido por WhatsApp. Te cotizamos y coordinamos la entrega o el envío por delivery.</p></details>
-        <details><summary>¿Dónde puedo recoger mi pedido?</summary><p>En San Miguel o en La Victoria, previa coordinación.</p></details>
+        <details><summary>¿Dónde puedo recoger mi pedido?</summary><p>En San Miguel, previa coordinación.</p></details>
         <details><summary>¿Cómo funcionan los envíos?</summary><p>Contamos con un courier de confianza, aunque puedes elegir otro sin problema. No nos responsabilizamos por pérdidas o roturas durante el trayecto al destino.</p></details>
         <details><summary>¿Cómo pago?</summary><p>Por Yape o Plin al número 912 834 885. Envíanos la foto del abono para programar el despacho con anticipación.</p></details>
         <details><summary>¿Puedo armar mi propio pack?</summary><p>Sí. En los packs de jabones todas las combinaciones son posibles. Escríbenos qué jabones quieres en las notas del pedido.</p></details>
@@ -605,7 +631,7 @@ section.dark summary{font-size:1.02rem}
       <div class="links">
         <a href="#" data-wa>WhatsApp <span>963 404 103</span></a>
         <a href="https://instagram.com/abinature_" target="_blank" rel="noopener">Instagram <span>@abinature_</span></a>
-        <a href="#preguntas">Recojo <span>San Miguel · La Victoria</span></a>
+        <a href="#preguntas">Recojo <span>San Miguel</span></a>
       </div>
     </div>
   </section>
@@ -676,7 +702,7 @@ const CONFIG = {
   carpetaImg: "img",              // carpeta con las fotos de los productos
   mensajes: [
     "Paga con Yape o Plin",
-    "Recojo en San Miguel o La Victoria, previa coordinación",
+    "Recojo en San Miguel, previa coordinación",
     "Envíos con courier de confianza",
     "Velas y wax melts de cera de soja 100 % natural",
     "Cotiza por WhatsApp: 963 404 103",
@@ -1021,9 +1047,9 @@ function abrirModal(id){
   $("#mOpts").innerHTML = (p.grupos || []).map((g,gi) => `<label style="display:grid;gap:4px;font-weight:600;font-size:.9rem">${g.k}<select class="opt" data-mg="${gi}">${g.v.map((o,oi) => `<option value="${oi}" ${getSel(p)[gi]===oi?"selected":""}>${esc(o.n)}</option>`).join("")}</select></label>`).join("");
   $("#mInfo").innerHTML = `<div><dt>Categoría</dt><dd>${p.cat}</dd></div>` + (p.peso ? `<div><dt>Contenido</dt><dd>${p.peso}</dd></div>` : "");
   pintarModal();
-  $("#modal").classList.add("on"); $("#closeModal").focus();
+  bloquear(); $("#modal").classList.add("on"); $("#closeModal").focus();
 }
-function cerrarModal(){ $("#modal").classList.remove("on"); }
+function cerrarModal(){ if ($("#modal").classList.contains("on")) desbloquear(); $("#modal").classList.remove("on"); }
 $("#mOpts").addEventListener("change", e => {
   if (!e.target.matches("[data-mg]")) return;
   getSel(byId(modalId))[+e.target.dataset.mg] = +e.target.value; pintarModal();
@@ -1033,6 +1059,23 @@ $("#closeModal").addEventListener("click", cerrarModal);
 $("#modal").addEventListener("click", e => { if (e.target.id === "modal") cerrarModal(); });
 $("#mAdd").addEventListener("click", () => { agregar(modalId); cerrarModal(); });
 
+/* Bloqueo del scroll de la página mientras hay carrito o pop-up abierto (también en iPhone) */
+let bloqueos = 0, scrollY0 = 0;
+function bloquear(){
+  if (bloqueos++) return;
+  scrollY0 = window.scrollY || document.documentElement.scrollTop;
+  document.documentElement.classList.add("lock");
+  document.body.style.top = -scrollY0 + "px";
+}
+function desbloquear(){
+  if (!bloqueos || --bloqueos) return;
+  document.documentElement.classList.remove("lock");
+  document.body.style.top = "";
+  const h = document.documentElement.style.scrollBehavior;
+  document.documentElement.style.scrollBehavior = "auto";
+  window.scrollTo(0, scrollY0);
+  document.documentElement.style.scrollBehavior = h;
+}
 /* =====================  CARRITO  ===================== */
 function agregar(id){
   const p = byId(id), s = getSel(p).slice(), key = id + "|" + s.join(".");
@@ -1085,8 +1128,8 @@ function enviarPedido(){
   const msg = `Hola ${CONFIG.tienda}, quiero cotizar este pedido:\n${txt}\n\nTotal: ${money(total)}` + (notas.trim() ? `\nNotas: ${notas.trim()}` : "") + `\n\n¿Me confirman disponibilidad y la entrega?`;
   window.open(`https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
 }
-function abrirCarrito(){ $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); $("#drawer").setAttribute("aria-hidden","false"); $("#closeCart").focus(); }
-function cerrarCarrito(){ $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); $("#drawer").setAttribute("aria-hidden","true"); }
+function abrirCarrito(){ if (!$("#drawer").classList.contains("on")) bloquear(); $("#drawer").classList.add("on"); $("#scrim").classList.add("on"); $("#drawer").setAttribute("aria-hidden","false"); $("#closeCart").focus(); }
+function cerrarCarrito(){ if ($("#drawer").classList.contains("on")) desbloquear(); $("#drawer").classList.remove("on"); $("#scrim").classList.remove("on"); $("#drawer").setAttribute("aria-hidden","true"); }
 $("#openCart").addEventListener("click", abrirCarrito);
 $("#closeCart").addEventListener("click", cerrarCarrito);
 $("#scrim").addEventListener("click", cerrarCarrito);
