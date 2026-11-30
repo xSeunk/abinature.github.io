@@ -469,6 +469,25 @@ html.lock .toast.on{transform:translate(-50%,0)}
   .sum{max-height:58dvh}
   .items{min-height:90px}
 }
+
+/* ===== Inicio: rosado más suave ===== */
+.hero{background:linear-gradient(135deg,#FF68B0 0%,#FF55A5 55%,#FA4A9E 100%)}
+
+/* ===== Inicio: burbujas de jabón ===== */
+.hero .bubbles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.hero .bubbles i{position:absolute;left:var(--l);bottom:-60px;width:var(--s);height:var(--s);border-radius:50%;
+  background:radial-gradient(circle at 30% 28%,rgba(255,255,255,.95) 0 8%,rgba(255,255,255,.35) 9% 22%,rgba(255,255,255,.08) 45%,rgba(255,255,255,.22) 100%);
+  box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55),inset -4px -6px 12px rgba(255,255,255,.25),0 0 14px rgba(255,255,255,.25);
+  opacity:0;animation:burbuja var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes burbuja{
+  0%{transform:translate(0,0) scale(.7);opacity:0}
+  12%{opacity:.9}
+  50%{transform:translate(18px,-380px) scale(1)}
+  88%{opacity:.8}
+  100%{transform:translate(-14px,-820px) scale(1.08);opacity:0}}
+.hero .dot{z-index:0}
+@media(max-width:640px){.hero .bubbles i:nth-child(n+8){display:none}}
+@media(prefers-reduced-motion:reduce){.hero .bubbles i{animation:none;opacity:.6;bottom:auto;top:calc(var(--l) * 1.2)}}
 </style>
 </head>
 <body>
@@ -512,6 +531,7 @@ html.lock .toast.on{transform:translate(-50%,0)}
   <div class="hero">
     <span class="dot" style="width:220px;height:220px;left:-70px;bottom:-80px" aria-hidden="true"></span>
     <span class="dot" style="width:90px;height:90px;right:46%;top:36px" aria-hidden="true"></span>
+    <div class="bubbles" aria-hidden="true"><i style="--s:14px;--l:6%;--d:17s;--dl:0s"></i><i style="--s:26px;--l:18%;--d:20s;--dl:-3s"></i><i style="--s:48px;--l:32%;--d:16s;--dl:-6s"></i><i style="--s:18px;--l:46%;--d:22s;--dl:-2s"></i><i style="--s:64px;--l:58%;--d:18s;--dl:-8s"></i><i style="--s:36px;--l:70%;--d:15s;--dl:-4s"></i><i style="--s:40px;--l:82%;--d:21s;--dl:-1s"></i><i style="--s:22px;--l:90%;--d:17s;--dl:-7s"></i><i style="--s:54px;--l:12%;--d:19s;--dl:-5s"></i><i style="--s:30px;--l:26%;--d:14s;--dl:-9s"></i><i style="--s:58px;--l:40%;--d:16s;--dl:-10s"></i><i style="--s:34px;--l:52%;--d:24s;--dl:-11s"></i></div>
     <div class="wrap">
       <div>
         <h1>Aromas y cuidado natural, hechos a mano.</h1>
